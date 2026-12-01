@@ -14,8 +14,11 @@ concurrency:
 
 jobs:
     rust:
-        name: Rust
+        name: Backend Rust
         runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: backend
         services:
             postgres:
                 image: postgres:18-alpine
@@ -47,6 +50,7 @@ jobs:
 
             - uses: Swatinem/rust-cache@v2
               with:
+                  workspaces: backend -> target
                   cache-on-failure: true
 
             - name: Lint
@@ -55,9 +59,12 @@ jobs:
             - name: Test
               run: cargo test
 
-    frontend:
-        name: Frontend
+    backend-assets:
+        name: Backend assets
         runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: backend
         steps:
             - uses: actions/checkout@v7
 
@@ -65,6 +72,7 @@ jobs:
               with:
                   node-version: 24
                   cache: npm
+                  cache-dependency-path: backend/package-lock.json
 
             - name: Install dependencies
               run: npm ci
@@ -77,3 +85,28 @@ jobs:
 
             - name: Build assets
               run: npm run build
+
+    nextjs:
+        name: Next.js
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: pnpm/action-setup@v4
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: pnpm
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Typecheck
+              run: pnpm exec tsc --noEmit
+
+            - name: Lint and format
+              run: pnpm lint
+
+            - name: Build
+              run: pnpm build
