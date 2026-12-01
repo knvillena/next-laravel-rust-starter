@@ -2,6 +2,8 @@
 
 A starter for a [Next.js](https://nextjs.org) frontend backed by a [Laravel for Rust](https://laravel.com/rust/docs) API, with session-cookie authentication already wired up.
 
+![The welcome page, showing a live connection from Next.js to the Laravel for Rust API](docs/welcome.png)
+
 - **Frontend:** Next.js (Pages Router), React, Tailwind CSS v4, TypeScript and Biome, managed with pnpm. It lives in the repository root.
 - **Backend:** a Laravel for Rust JSON API with PostgreSQL. It lives in `backend/`.
 - **Authentication:** register, log in, log out, password reset and email verification. The API uses session cookies with CSRF protection, not tokens.
