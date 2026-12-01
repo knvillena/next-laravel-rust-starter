@@ -1,5 +1,7 @@
 # Next.js + Laravel for Rust
 
+[![CI](https://github.com/knvillena/rust-laravel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/knvillena/rust-laravel/actions/workflows/ci.yml)
+
 A starter for a [Next.js](https://nextjs.org) frontend backed by a [Laravel for Rust](https://laravel.com/rust/docs) API, with session-cookie authentication already wired up.
 
 ![The welcome page, showing a live connection from Next.js to the Laravel for Rust API](docs/welcome.png)
