@@ -1,4 +1,5 @@
 import { Head, Html, Main, NextScript } from "next/document";
+import Script from "next/script";
 
 export default function Document() {
     return (
@@ -7,6 +8,9 @@ export default function Document() {
             <body className="antialiased">
                 <Main />
                 <NextScript />
+                <Script id="theme" strategy="beforeInteractive">
+                    {`try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}`}
+                </Script>
             </body>
         </Html>
     );
