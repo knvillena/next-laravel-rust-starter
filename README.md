@@ -24,6 +24,32 @@ The `pages/api` directory is mapped to `/api/*`. Files in this directory are tre
 
 This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Email in local development
+
+Registering and "Forgot password" send email: a verification link and a password reset link. Locally, read them in the log or catch them with Mailpit.
+
+### Option 1: the log (default)
+
+`backend/.env` ships with `MAIL_MAILER=log`, so nothing is sent. The queue worker writes each email, including its links, to the `npm run dev` terminal and to a daily file in `backend/storage/logs/` (named by UTC date). To follow new emails in another terminal:
+
+```bash
+tail -F backend/storage/logs/laravel.$(date -u +%F).log | grep --line-buffered 'Mail logged' | sed 's/\\n/\n/g'
+```
+
+### Option 2: Mailpit
+
+[Mailpit](https://mailpit.axllent.org) catches email over SMTP and shows it in a web inbox.
+
+1. Start Mailpit, for example with Docker:
+
+   ```bash
+   docker run -d --name mailpit -p 1025:1025 -p 8025:8025 axllent/mailpit
+   ```
+
+2. In `backend/.env`, set `MAIL_MAILER=smtp` (`MAIL_HOST=127.0.0.1` and `MAIL_PORT=1025` are already there).
+3. Restart the backend (`npm run dev` in `backend/`).
+4. Open http://localhost:8025 to read the email.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
