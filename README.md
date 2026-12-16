@@ -3,7 +3,7 @@
 [![CI](https://github.com/knvillena/next-laravel-rust-starter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/knvillena/next-laravel-rust-starter/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/knvillena/next-laravel-rust-starter)](LICENSE)
 ![Next.js](https://img.shields.io/github/package-json/dependency-version/knvillena/next-laravel-rust-starter/next?logo=nextdotjs)
-![Laravel for Rust](https://img.shields.io/badge/Laravel_for_Rust-0.1-FF2D20?logo=laravel&logoColor=white)
+![Laravel for Rust](https://img.shields.io/badge/Laravel_for_Rust-0.4-FF2D20?logo=laravel&logoColor=white)
 
 A starter for a [Next.js](https://nextjs.org) frontend backed by a [Laravel for Rust](https://laravel.com/rust/docs) API, with session-cookie authentication already wired up.
 
